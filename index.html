@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Walking Dead Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Butcherman&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Loading -->
+    <div id="loading-screen" class="screen">
+        <div class="loading-content">
+            <h1 class="game-title">THE WALKING DEAD</h1>
+            <h2 class="game-subtitle">QUIZ SURVIVAL</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Carregando apocalipse...</p>
+        </div>
+    </div>
+
+    <!-- Menu Principal -->
+    <div id="main-menu" class="screen hidden">
+        <div class="menu-content">
+            <h1 class="game-title">THE WALKING DEAD</h1>
+            <h2 class="game-subtitle">QUIZ SURVIVAL</h2>
+            
+            <div class="menu-buttons">
+                <button id="start-game" class="menu-btn primary">INICIAR JOGO</button>
+                <button id="continue-game" class="menu-btn secondary hidden">CONTINUAR</button>
+                <button id="settings-btn" class="menu-btn secondary">CONFIGURAÇÕES</button>
+                <button id="credits-btn" class="menu-btn secondary">CRÉDITOS</button>
+            </div>
+
+            <div class="stats-display">
+                <div class="stat-item">
+                    <span class="stat-label">Melhor Pontuação:</span>
+                    <span id="best-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total de Acertos:</span>
+                    <span id="total-correct" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Configurações -->
+    <div id="settings-screen" class="screen hidden">
+        <div class="settings-content">
+            <h2 class="screen-title">CONFIGURAÇÕES</h2>
+            
+            <div class="settings-group">
+                <h3>Áudio</h3>
+                <div class="setting-item">
+                    <label for="music-volume">Música de Fundo:</label>
+                    <input type="range" id="music-volume" min="0" max="100" value="50">
+                    <span id="music-value">50%</span>
+                    <button id="music-toggle" class="toggle-btn">🔊</button>
+                </div>
+                <div class="setting-item">
+                    <label for="sfx-volume">Efeitos Sonoros:</label>
+                    <input type="range" id="sfx-volume" min="0" max="100" value="70">
+                    <span id="sfx-value">70%</span>
+                    <button id="sfx-toggle" class="toggle-btn">🔊</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3>Efeitos Visuais</h3>
+                <div class="setting-item">
+                    <label for="blood-effects">Efeitos de Sangue:</label>
+                    <button id="blood-toggle" class="toggle-btn active">LIGADO</button>
+                </div>
+                <div class="setting-item">
+                    <label for="screen-shake">Tremor de Tela:</label>
+                    <button id="shake-toggle" class="toggle-btn active">LIGADO</button>
+                </div>
+            </div>
+
+            <button id="back-to-menu" class="menu-btn secondary">VOLTAR</button>
+        </div>
+    </div>
+
+    <!-- Tela de Créditos -->
+    <div id="credits-screen" class="screen hidden">
+        <div class="credits-content">
+            <h2 class="screen-title">CRÉDITOS</h2>
+            <div class="credits-text">
+                <p><strong>Desenvolvido por:</strong> Manus AI</p>
+                <p><strong>Baseado em:</strong> The Walking Dead (AMC)</p>
+                <p><strong>Música:</strong> Efeitos sonoros genéricos</p>
+                <p><strong>Perguntas:</strong> Baseadas na série de TV</p>
+                <p><strong>Versão:</strong> 1.0</p>
+                <br>
+                <p class="credits-note">
+                    Este é um jogo de fãs não oficial.<br>
+                    The Walking Dead é propriedade da AMC Networks.
+                </p>
+            </div>
+            <button id="back-to-menu-credits" class="menu-btn secondary">VOLTAR</button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="info-label">Pergunta:</span>
+                    <span id="question-number">1</span>/<span id="total-questions">210</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Pontuação:</span>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Acertos:</span>
+                    <span id="correct-count">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Erros:</span>
+                    <span id="wrong-count">0</span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="pause-game" class="control-btn">⏸️</button>
+                <button id="save-progress" class="control-btn">💾</button>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-text" id="question-text">
+                Carregando pergunta...
+            </div>
+        </div>
+
+        <div class="answers-container" id="answers-container">
+            <!-- Opções de resposta serão inseridas aqui dinamicamente -->
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Tela de Pausa -->
+    <div id="pause-screen" class="screen hidden">
+        <div class="pause-content">
+            <h2 class="screen-title">JOGO PAUSADO</h2>
+            <div class="pause-stats">
+                <p>Pergunta: <span id="pause-question">1</span>/210</p>
+                <p>Pontuação: <span id="pause-score">0</span></p>
+                <p>Acertos: <span id="pause-correct">0</span></p>
+                <p>Erros: <span id="pause-wrong">0</span></p>
+            </div>
+            <div class="pause-buttons">
+                <button id="resume-game" class="menu-btn primary">CONTINUAR</button>
+                <button id="restart-game" class="menu-btn secondary">REINICIAR</button>
+                <button id="quit-game" class="menu-btn secondary">SAIR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Resultado -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-content">
+            <h2 id="result-title" class="screen-title">SOBREVIVEU!</h2>
+            <div class="result-stats">
+                <div class="stat-big">
+                    <span class="stat-label">Pontuação Final:</span>
+                    <span id="final-score" class="stat-value-big">0</span>
+                </div>
+                <div class="result-details">
+                    <p>Perguntas Respondidas: <span id="result-answered">0</span>/210</p>
+                    <p>Acertos: <span id="result-correct">0</span></p>
+                    <p>Erros: <span id="result-wrong">0</span></p>
+                    <p>Precisão: <span id="result-accuracy">0%</span></p>
+                </div>
+                <div id="new-record" class="new-record hidden">
+                    🏆 NOVO RECORDE! 🏆
+                </div>
+            </div>
+            <div class="result-buttons">
+                <button id="play-again" class="menu-btn primary">JOGAR NOVAMENTE</button>
+                <button id="back-to-main" class="menu-btn secondary">MENU PRINCIPAL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Efeitos Visuais -->
+    <div id="blood-effect" class="blood-effect hidden"></div>
+    <div id="success-effect" class="success-effect hidden"></div>
+
+    <!-- Áudio -->
+    <audio id="background-music" loop>
+        <source src="background_music.wav" type="audio/wav">
+    </audio>
+    <audio id="correct-sound">
+        <source src="correct_sound.wav" type="audio/wav">
+    </audio>
+    <audio id="wrong-sound">
+        <source src="wrong_sound.wav" type="audio/wav">
+    </audio>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
